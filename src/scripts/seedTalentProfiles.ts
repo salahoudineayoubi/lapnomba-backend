@@ -1,0 +1,240 @@
+/**
+ * Premiers profils publiés sur talents.lapnomba.org (Lap Nomba Engineering).
+ *
+ *   npm run seed:talents -- --dry-run   # vérifie les données, n'écrit rien
+ *   npm run seed:talents                # crée ou met à jour (clé : slug)
+ *
+ * - Photos : URL Cloudinary déjà publiées (page « Nos leaders » et témoignages).
+ * - Titres et présentations fournis dans les 4 langues (pas de traduction IA).
+ * - consentObtained : accord des personnes confirmé par le coordinateur (2026-11-30).
+ * - Compétences des trois talents hors CV : à relire depuis le back-office.
+ */
+import type { LocalizedText } from "../models/testimonial";
+
+type Seed = {
+  slug: string;
+  displayName: string;
+  fullName: string;
+  photo: string;
+  headline: LocalizedText & { fr: string };
+  bio: LocalizedText & { fr: string };
+  expertise: "web_mobile" | "digital_marketing";
+  skills: string[];
+  seniority?: "junior" | "intermediate" | "senior";
+  yearsExperience?: number;
+  city?: string;
+  country: string;
+  spokenLanguages: string[];
+  trainingProgram?: string;
+  vetting: { training: boolean; projects: boolean; technicalAssessment: boolean; softSkills: boolean };
+  portfolioUrl?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  order: number;
+};
+
+export const TALENT_SEEDS: Seed[] = [
+  {
+    slug: "pemi-salaoudine",
+    displayName: "Pemi Salaoudine",
+    fullName: "Ayoubi Ben Ali Pemi Salaoudine",
+    photo: "https://res.cloudinary.com/devs3tz3f/image/upload/v1795342538/leaders/dn8qdr7zizjy9vubdvs4.jpg",
+    headline: {
+      fr: "Ingénieur full-stack & Tech Lead — React, React Native, Node.js, GraphQL",
+      en: "Full-stack engineer & Tech Lead — React, React Native, Node.js, GraphQL",
+      tr: "Full-stack mühendis & Teknik Lider — React, React Native, Node.js, GraphQL",
+      ar: "مهندس برمجيات متكامل وقائد تقني — React وReact Native وNode.js وGraphQL",
+    },
+    bio: {
+      fr: "Ingénieur full-stack et leader technique, 4 ans d'expérience dans la conception et l'exploitation de systèmes web, mobiles et backend en production. Co-fondateur et CTO de KolayExpress (commerce transfrontalier : applications React Native / Expo, API Node.js / GraphQL / MongoDB / Redis, paiements, notifications, IA). Seul ingénieur de Rapid Cargo (logistique Chine/Turquie → Cameroun) et fondateur de NombaLink (marketplace de services). Il a conçu l'ensemble des plateformes numériques de la Lap Nomba Foundation, dont il est le coordinateur général. Habitué à passer de l'architecture et des choix produit à l'implémentation, au débogage et à la mise en production.",
+      en: "Full-stack engineer and technical leader with 4 years of experience building and running production web, mobile and backend systems. Co-founder and CTO of KolayExpress (cross-border commerce: React Native / Expo apps, Node.js / GraphQL / MongoDB / Redis APIs, payments, notifications, AI). Sole engineer of Rapid Cargo (China/Turkey → Cameroon logistics) and founder of NombaLink (services marketplace). He designed all of the Lap Nomba Foundation's digital platforms and is its General Coordinator. Comfortable moving from architecture and product decisions to implementation, debugging and production delivery.",
+      tr: "Üretimde çalışan web, mobil ve backend sistemleri geliştirme ve işletmede 4 yıllık deneyime sahip full-stack mühendis ve teknik lider. KolayExpress'in kurucu ortağı ve CTO'su (sınır ötesi ticaret: React Native / Expo uygulamaları, Node.js / GraphQL / MongoDB / Redis API'leri, ödemeler, bildirimler, yapay zekâ). Rapid Cargo'nun (Çin/Türkiye → Kamerun lojistiği) tek mühendisi ve NombaLink'in (hizmet pazaryeri) kurucusu. Genel Koordinatörü olduğu Lap Nomba Foundation'ın tüm dijital platformlarını tasarladı. Mimari ve ürün kararlarından uygulamaya, hata ayıklamaya ve canlıya almaya rahatça geçer.",
+      ar: "مهندس برمجيات متكامل وقائد تقني يتمتع بخبرة 4 سنوات في بناء وتشغيل أنظمة الويب والهاتف المحمول والخوادم في بيئة الإنتاج. شريك مؤسس ومدير تقني لـ KolayExpress (تجارة عابرة للحدود: تطبيقات React Native / Expo، وواجهات Node.js / GraphQL / MongoDB / Redis، والمدفوعات، والإشعارات، والذكاء الاصطناعي). المهندس الوحيد لـ Rapid Cargo (لوجستيات من الصين وتركيا إلى الكاميرون) ومؤسس NombaLink (منصة خدمات). صمّم جميع المنصات الرقمية لمؤسسة لاب نومبا التي يشغل منصب منسقها العام. ينتقل بسهولة من قرارات البنية والمنتج إلى التنفيذ وتصحيح الأخطاء والنشر.",
+    },
+    expertise: "web_mobile",
+    skills: [
+      "React",
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "GraphQL",
+      "Apollo",
+      "REST APIs",
+      "Python",
+      "MongoDB",
+      "Redis",
+      "Firebase Cloud Messaging",
+      "Docker",
+      "CI/CD",
+      "Git & GitHub",
+      "LLM / OpenAI API",
+      "Paiements mobile money",
+      "Architecture produit",
+    ],
+    seniority: "senior",
+    yearsExperience: 4,
+    city: "Yaoundé",
+    country: "Cameroun",
+    spokenLanguages: ["Français", "Anglais"],
+    vetting: { training: false, projects: true, technicalAssessment: false, softSkills: true },
+    portfolioUrl: "https://salahoudine.me",
+    githubUrl: "https://github.com/salahoudineayoubi",
+    linkedinUrl: "https://www.linkedin.com/in/pemi-salaoudine-ayoubi-ben-ali/",
+    order: 1,
+  },
+  {
+    slug: "abasse-mounbagna",
+    displayName: "Abasse Mounbagna",
+    fullName: "Mounbagna Abdella Abasse",
+    photo: "https://res.cloudinary.com/devs3tz3f/image/upload/v1794308598/testimonials/hb2qm1grxqg5tdnpzhkv.webp",
+    headline: {
+      fr: "Développeur web full-stack",
+      en: "Full-stack web developer",
+      tr: "Full-stack web geliştirici",
+      ar: "مطوّر ويب متكامل (Full-stack)",
+    },
+    bio: {
+      fr: "Développeur web full-stack avec 3 ans d'expérience. Formé à la Lap Nomba Foundation, il y a acquis les compétences et la confiance nécessaires pour se lancer dans le développement web ; il travaille aujourd'hui en entreprise sur des applications web, du front-end au back-end.",
+      en: "Full-stack web developer with 3 years of experience. Trained at the Lap Nomba Foundation, where he gained the skills and confidence to get into web development, he now works at a company on web applications, from front end to back end.",
+      tr: "3 yıllık deneyime sahip full-stack web geliştirici. Web geliştirmeye başlamak için gereken becerileri ve özgüveni Lap Nomba Foundation'daki eğitimde kazandı; bugün bir şirkette, ön yüzden arka yüze web uygulamaları üzerinde çalışıyor.",
+      ar: "مطوّر ويب متكامل بخبرة 3 سنوات. تلقّى تدريبه في مؤسسة لاب نومبا حيث اكتسب المهارات والثقة اللازمة لدخول مجال تطوير الويب، ويعمل اليوم في شركة على تطبيقات الويب من الواجهة الأمامية إلى الخلفية.",
+    },
+    expertise: "web_mobile",
+    skills: ["HTML & CSS", "JavaScript", "React", "Node.js", "Express.js", "MongoDB", "REST APIs", "Responsive design", "Git & GitHub"],
+    seniority: "intermediate",
+    yearsExperience: 3,
+    country: "Cameroun",
+    spokenLanguages: ["Français"],
+    trainingProgram: "Lap Nomba Foundation — Développement web",
+    vetting: { training: true, projects: true, technicalAssessment: false, softSkills: true },
+    order: 2,
+  },
+  {
+    slug: "assan-mbete",
+    displayName: "Assan Mbete",
+    fullName: "Njouenwet Mbete Assan Ousseni",
+    photo: "https://res.cloudinary.com/devs3tz3f/image/upload/v1795342540/leaders/flc86cubiog0eraxyseo.jpg",
+    headline: {
+      fr: "Développeur web, IA & data — formateur",
+      en: "Web developer, AI & data — trainer",
+      tr: "Web geliştirici, yapay zekâ & veri — eğitmen",
+      ar: "مطوّر ويب، ذكاء اصطناعي وبيانات — مدرّب",
+    },
+    bio: {
+      fr: "Développeur web avec 2 ans d'expérience, spécialisé en intelligence artificielle et en science des données. Responsable de la formation à la Lap Nomba Foundation, il conçoit et anime des programmes qui donnent aux jeunes les compétences numériques essentielles : un profil qui sait à la fois construire et transmettre.",
+      en: "Web developer with 2 years of experience, specialised in artificial intelligence and data science. As Head of Training at the Lap Nomba Foundation, he designs and runs programmes that give young people essential digital skills: someone who can both build and teach.",
+      tr: "Yapay zekâ ve veri bilimi alanında uzmanlaşmış, 2 yıllık deneyime sahip web geliştirici. Lap Nomba Foundation'ın Eğitim Sorumlusu olarak gençlere temel dijital becerileri kazandıran programlar tasarlıyor ve yürütüyor: hem geliştiren hem de öğreten bir profil.",
+      ar: "مطوّر ويب بخبرة سنتين، متخصص في الذكاء الاصطناعي وعلم البيانات. بصفته مسؤول التدريب في مؤسسة لاب نومبا، يصمّم ويقدّم برامج تمنح الشباب المهارات الرقمية الأساسية: ملف يجمع بين البناء ونقل المعرفة.",
+    },
+    expertise: "web_mobile",
+    skills: ["HTML & CSS", "JavaScript", "React", "Node.js", "Python", "Data science", "Intelligence artificielle", "Git & GitHub", "Formation & pédagogie"],
+    seniority: "junior",
+    yearsExperience: 2,
+    country: "Cameroun",
+    spokenLanguages: ["Français", "Anglais"],
+    vetting: { training: false, projects: true, technicalAssessment: false, softSkills: true },
+    order: 3,
+  },
+  {
+    slug: "abdou-rahaman-mounchili",
+    displayName: "Abdou Rahaman Mounchili (Sudais)",
+    fullName: "Mounchili Ndam Abdou Rahaman",
+    photo: "https://res.cloudinary.com/devs3tz3f/image/upload/v1794308605/testimonials/moopwqmfovzaje6ua3ey.webp",
+    headline: {
+      fr: "Monteur vidéo & motion designer",
+      en: "Video editor & motion designer",
+      tr: "Video kurgucu & motion tasarımcı",
+      ar: "مونتير فيديو ومصمم موشن جرافيك",
+    },
+    bio: {
+      fr: "Expert en montage vidéo, licencié en génie logiciel. Il réalise des vidéos claires et rythmées pour les réseaux sociaux, la communication institutionnelle et les campagnes de sensibilisation, et met ses compétences au service de la Lap Nomba Foundation.",
+      en: "Video editing expert with a degree in software engineering. He produces clear, well-paced videos for social media, institutional communication and awareness campaigns, and puts his skills to work for the Lap Nomba Foundation.",
+      tr: "Yazılım mühendisliği lisansına sahip video kurgu uzmanı. Sosyal medya, kurumsal iletişim ve farkındalık kampanyaları için net ve ritmi iyi videolar hazırlıyor; becerilerini Lap Nomba Foundation için kullanıyor.",
+      ar: "خبير في مونتاج الفيديو، حاصل على إجازة في هندسة البرمجيات. ينتج فيديوهات واضحة ومتقنة الإيقاع لوسائل التواصل الاجتماعي والتواصل المؤسسي وحملات التوعية، ويضع مهاراته في خدمة مؤسسة لاب نومبا.",
+    },
+    expertise: "digital_marketing",
+    skills: ["Montage vidéo", "Motion design", "Étalonnage", "Sous-titrage", "Sound design", "Vidéos réseaux sociaux", "Storytelling vidéo", "Génie logiciel"],
+    country: "Cameroun",
+    spokenLanguages: ["Français"],
+    vetting: { training: false, projects: true, technicalAssessment: false, softSkills: true },
+    order: 4,
+  },
+];
+
+/** Document Mongo prêt à écrire (publié, consenti, mis en avant). */
+export const toDocument = (s: Seed) => ({
+  slug: s.slug,
+  displayName: s.displayName,
+  fullName: s.fullName,
+  photo: s.photo,
+  headline: s.headline.fr,
+  headlineI18n: s.headline,
+  bio: s.bio.fr,
+  bioI18n: s.bio,
+  expertise: s.expertise,
+  skills: s.skills,
+  seniority: s.seniority,
+  yearsExperience: s.yearsExperience,
+  city: s.city,
+  country: s.country,
+  availability: "available",
+  engagements: ["full_time", "part_time", "project"],
+  spokenLanguages: s.spokenLanguages,
+  trainingProgram: s.trainingProgram,
+  vetting: s.vetting,
+  portfolioUrl: s.portfolioUrl,
+  githubUrl: s.githubUrl,
+  linkedinUrl: s.linkedinUrl,
+  consentObtained: true,
+  published: true,
+  featured: true,
+  order: s.order,
+});
+
+/** Mêmes limites que le formulaire admin (talentProfile/resolvers.ts). */
+export const checkSeed = (s: Seed): string[] => {
+  const errors: string[] = [];
+  if (s.displayName.length > 80) errors.push("displayName > 80");
+  for (const [k, v] of Object.entries(s.headline)) if (v && v.length > 120) errors.push(`headline.${k} > 120`);
+  for (const [k, v] of Object.entries(s.bio)) if (v && v.length > 1500) errors.push(`bio.${k} > 1500`);
+  if (s.skills.length > 20) errors.push("skills > 20");
+  for (const sk of s.skills) if (sk.length > 40) errors.push(`skill « ${sk} » > 40`);
+  if (!/^https:\/\//.test(s.photo)) errors.push("photo non https");
+  return errors;
+};
+
+if (require.main === module) {
+  (async () => {
+    const problems = TALENT_SEEDS.flatMap((s) => checkSeed(s).map((e) => `${s.slug} : ${e}`));
+    if (problems.length) throw new Error(`Données invalides :\n${problems.join("\n")}`);
+
+    if (process.argv.includes("--dry-run")) {
+      for (const s of TALENT_SEEDS) console.log(`• ${s.order} ${s.slug} — ${s.headline.fr} (${s.skills.length} compétences)`);
+      console.log(`Vérification OK : ${TALENT_SEEDS.length} profils prêts (aucune écriture).`);
+      return;
+    }
+
+    const mongoose = (await import("mongoose")).default;
+    const { connectMongo } = await import("../data-source");
+    const { TalentProfileModel } = await import("../models/talent_profile");
+
+    await connectMongo();
+    let created = 0;
+    let updated = 0;
+    for (const s of TALENT_SEEDS) {
+      const res = await TalentProfileModel.updateOne({ slug: s.slug }, { $set: toDocument(s) }, { upsert: true, runValidators: true });
+      if (res.upsertedCount) created++;
+      else updated++;
+      console.log(`✓ ${s.slug}`);
+    }
+    console.log(`📦 Profils talents : ${created} créé(s), ${updated} mis à jour.`);
+    await mongoose.disconnect();
+    process.exit(0);
+  })().catch((err) => {
+    console.error("❌ Échec de l'import des profils talents :", err);
+    process.exit(1);
+  });
+}
