@@ -7,6 +7,7 @@ import {
   confirmAcademyPaymentWithProvider,
   updateEnrollmentPaymentStatus,
 } from "../../../../../services/academyPayment/academyPayment.service";
+import { sendAcademyConfirmationOnce } from "../../../../../services/academyPayment/confirmationEmail";
 
 // `initiateAcademyPayment`/`verifyAcademyPayment` restent PUBLIC — c'est le
 // flux de paiement en ligne réel (voir academy_payment/index.tsx et
@@ -53,6 +54,8 @@ export const academyPaymentResolvers = {
       await payment.save();
 
       await updateEnrollmentPaymentStatus(payment);
+      // Paiement saisi ou validé par un admin (espèces, virement…) : même e-mail de confirmation, une seule fois.
+      if (payment.status === "completed") void sendAcademyConfirmationOnce(String(payment._id));
 
       return payment;
     },
@@ -71,6 +74,8 @@ export const academyPaymentResolvers = {
       }
 
       await updateEnrollmentPaymentStatus(payment);
+      // Paiement saisi ou validé par un admin (espèces, virement…) : même e-mail de confirmation, une seule fois.
+      if (payment.status === "completed") void sendAcademyConfirmationOnce(String(payment._id));
 
       return payment;
     },

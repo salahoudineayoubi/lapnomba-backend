@@ -53,6 +53,11 @@ jest.mock("../../src/models/acdemy/enrollment", () => {
   return { __esModule: true, default: ctor };
 });
 
+jest.mock("../../src/services/academyPayment/confirmationEmail", () => ({
+  __esModule: true,
+  sendAcademyConfirmationOnce: jest.fn().mockResolvedValue(false),
+}));
+
 jest.mock("../../src/models/acdemy/payment", () => {
   const ctor: any = jest.fn().mockImplementation((data: any) => ({
     ...data,

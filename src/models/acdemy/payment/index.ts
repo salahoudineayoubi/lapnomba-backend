@@ -30,6 +30,8 @@ export interface IAcademyPayment extends Document {
   note?: string;
   /** Motif d'échec Mobile Money, voir services/smobilpay/paymentFailure.ts */
   failureReason?: string;
+  /** Date d'envoi de l'e-mail de confirmation à l'apprenant (garantit un seul envoi). */
+  confirmationEmailSentAt?: Date;
 }
 
 const AcademyPaymentSchema = new Schema<IAcademyPayment>(
@@ -83,6 +85,7 @@ const AcademyPaymentSchema = new Schema<IAcademyPayment>(
     paidAt: { type: Date },
     note: { type: String },
     failureReason: { type: String },
+    confirmationEmailSentAt: { type: Date },
   },
   { timestamps: true }
 );

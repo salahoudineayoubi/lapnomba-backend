@@ -74,6 +74,8 @@ export const academyApplicationTypeDefs = gql`
     currency: String
 
     understandsImpactModel: Boolean
+    "Langue du site au moment de l'inscription (fr | en | tr | ar) : langue de l'e-mail de confirmation."
+    language: String
   }
 
   input UpdateAcademyApplicationInput {

@@ -50,6 +50,8 @@ export interface IAcademyApplication extends Document {
   currency: string;
 
   understandsImpactModel: boolean;
+  /** Langue du site à l'inscription (fr, en, tr, ar) : langue des e-mails envoyés à l'apprenant. */
+  language?: string;
   impactNote?: string;
 
   status: AcademyApplicationStatus;
@@ -100,6 +102,7 @@ const AcademyApplicationSchema = new Schema<IAcademyApplication>(
     currency: { type: String, default: "XAF" },
 
     understandsImpactModel: { type: Boolean, default: true },
+    language: { type: String, enum: ["fr", "en", "tr", "ar"], default: "fr" },
     impactNote: {
       type: String,
       default:

@@ -107,5 +107,8 @@ export const validateAcademyApplicationInput = (input: any) => {
     currentLevel: trimOptional(input.currentLevel, 100),
     estimatedBudget: trimOptional(input.estimatedBudget, 200),
     understandsImpactModel: input.understandsImpactModel ?? true,
+    language: ["fr", "en", "tr", "ar"].includes(String(input.language || "").slice(0, 2).toLowerCase())
+      ? String(input.language).slice(0, 2).toLowerCase()
+      : "fr",
   };
 };

@@ -6,6 +6,7 @@ import { smobilpayPost, smobilpayGet } from "../smobilpay/smobilpay.client";
 import AcademyPayment from "../../models/acdemy/payment";
 import AcademyEnrollment from "../../models/acdemy/enrollment";
 import { extractPaymentFailureReason } from "../smobilpay/paymentFailure";
+import { sendAcademyConfirmationOnce } from "./confirmationEmail";
 
 type AcademyPaymentMethod =
   | "momo"
@@ -375,6 +376,8 @@ export const confirmAcademyPaymentWithProvider = async (paymentId: string) => {
 
   await payment.save();
   await updateEnrollmentPaymentStatus(payment);
+  // E-mail de confirmation à l'apprenant (une seule fois par paiement, sans bloquer la réponse).
+  if (payment.status === "completed") void sendAcademyConfirmationOnce(String(payment._id));
 
   return payment;
 };
