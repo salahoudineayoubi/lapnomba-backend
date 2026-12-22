@@ -11,7 +11,7 @@ export type AcademyTrainingMode = "online" | "hybrid" | "onsite" | "custom";
 
 // Mêmes valeurs de repli qu'avant Phase 3 (comportement préservé) — utilisées
 // uniquement si le programme référencé n'a pas de prix pour le mode demandé.
-const FALLBACK_ONLINE_PRICE = 500000;
+const FALLBACK_ONLINE_PRICE = 100000;
 const FALLBACK_HYBRID_PRICE = 800000;
 
 export const getAmountByMode = (program: any, mode: string): number => {
