@@ -16,7 +16,8 @@ export const chatbotTypeDefs = gql`
     """
     Réponse de Pemi AI. history (facultatif) : derniers échanges, du plus ancien
     au plus récent. language (facultatif) : langue du site (fr | en | tr | ar).
+    site (facultatif) : plateforme d'où vient la question (foundation | engineering | academy | admissions | donate | volunteer).
     """
-    chatbotPrompt(prompt: String!, history: [ChatTurnInput!], language: String): String!
+    chatbotPrompt(prompt: String!, history: [ChatTurnInput!], language: String, site: String): String!
   }
 `;

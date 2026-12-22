@@ -58,6 +58,16 @@ const normalizeLang = (value?: string | null): Lang => {
 const LANGUAGE_NAMES: Record<Lang, string> = { fr: "French", en: "English", tr: "Turkish", ar: "Arabic" };
 
 /** Message de secours (jamais d'écran vide côté site). */
+/** Plateforme où se trouve la personne : Pemi oriente d'abord vers ce qui s'y fait. */
+const SITE_HINTS: Record<string, string> = {
+  foundation: "The user is on lapnomba.org (Lap Nomba Foundation main site).",
+  engineering: "The user is on lapnomba.com (Lap Nomba Engineering): most likely a company looking to hire tech talent or commission a product, or an engineer wanting to join. Speak professionally, B2B tone; the next step is usually booking a discovery call at https://lapnomba.com/hire.",
+  academy: "The user is on academy.lapnomba.org (Lap Nomba Academy): most likely someone choosing a premium programme. The next step is usually enrolling and paying online at https://academy.lapnomba.org/academy/enroll.",
+  admissions: "The user is on admissions.lapnomba.org: most likely a young person (16-25) applying for FREE training. Be encouraging and explain the application steps.",
+  donate: "The user is on donate.lapnomba.org: most likely a donor. Explain what donations fund and how to give securely.",
+  volunteer: "The user is on volunteer.lapnomba.org: most likely a future volunteer or mentor. Explain the missions and how to apply.",
+};
+
 export const fallbackMessage = (lang: Lang, reason: "unavailable" | "rate_limited"): string => {
   const { whatsappLink, email } = getSupportContact();
   const contact = `${whatsappLink}\n${email}`;
@@ -92,7 +102,7 @@ export const chatbotResolvers = {
   Mutation: {
     chatbotPrompt: async (
       _: any,
-      { prompt, history, language }: { prompt: string; history?: any[]; language?: string },
+      { prompt, history, language, site }: { prompt: string; history?: any[]; language?: string; site?: string },
       context: GraphQLContext
     ) => {
       const text = (prompt || "").trim();
@@ -118,7 +128,8 @@ export const chatbotResolvers = {
 
       const config = chatbotConfig();
       const systemPrompt = buildSystemPrompt();
-      const languageHint = `The website is currently displayed in ${LANGUAGE_NAMES[lang]}. Answer in the language of the user's message; if unclear, use ${LANGUAGE_NAMES[lang]}.`;
+      const siteHint = SITE_HINTS[(site || "").trim()] ?? "";
+      const languageHint = `The website is currently displayed in ${LANGUAGE_NAMES[lang]}. Answer in the language of the user's message; if unclear, use ${LANGUAGE_NAMES[lang]}.${siteHint ? `\n${siteHint}` : ""}`;
       const turns = [...cleanHistory(history), { role: "user" as const, content: text }];
 
       // 1) Modèle qui raisonne, avec recherche web.
