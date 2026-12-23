@@ -3,6 +3,7 @@
  *
  *   npm run seed:talents -- --dry-run   # vérifie les données, n'écrit rien
  *   npm run seed:talents                # crée ou met à jour (clé : slug)
+ *   npm run seed:talents -- --only=<slug>   # un seul profil (n'écrase pas les autres, modifiés depuis l'admin)
  *
  * - Photos : URL Cloudinary déjà publiées (page « Nos leaders » et témoignages).
  * - Titres et présentations fournis dans les 4 langues (pas de traduction IA).
@@ -30,6 +31,9 @@ type Seed = {
   portfolioUrl?: string;
   githubUrl?: string;
   linkedinUrl?: string;
+  /** Défaut : disponible, toutes formules. Un mentor en poste ailleurs n'est pas présenté comme disponible. */
+  availability?: "available" | "soon" | "unavailable";
+  engagements?: string[];
   order: number;
 };
 
@@ -162,6 +166,37 @@ export const TALENT_SEEDS: Seed[] = [
     vetting: { training: false, projects: true, technicalAssessment: false, softSkills: true },
     order: 4,
   },
+  {
+    // Mentor de la Lap Nomba Foundation (accord confirmé par le coordinateur, 2026-12-23).
+    // Données publiques limitées : ni téléphone, ni adresse, ni e-mail.
+    slug: "abdel-aziz-kamo-megna",
+    displayName: "Abdel Aziz Kamo Megna",
+    fullName: "Abdel Aziz Kamo Megna",
+    photo: "https://res.cloudinary.com/devs3tz3f/image/upload/v1798005527/talents/abdel-aziz-kamo-megna.png",
+    headline: {
+      fr: "Ingénieur full-stack & IA — React, Node.js, Azure AI · Mentor Lap Nomba",
+      en: "Full-stack & AI engineer — React, Node.js, Azure AI · Lap Nomba mentor",
+      tr: "Full-stack & yapay zekâ mühendisi — React, Node.js, Azure AI · Lap Nomba mentoru",
+      ar: "مهندس برمجيات متكامل وذكاء اصطناعي — React وNode.js وAzure AI · موجّه في لاب نومبا",
+    },
+    bio: {
+      fr: "Ingénieur full-stack et IA basé à Mannheim, en Allemagne, avec plus de 4 ans d'expérience dans l'industrie. Il conçoit des applications web évolutives (React, Next.js, TypeScript, Node.js, GraphQL, Docker, Kubernetes) et des systèmes intelligents : orchestrateur de chatbots multi-agents pour l'analyse des défauts de production, lecture automatique de factures avec Azure AI Document Intelligence, agents IA d'optimisation de la planification avec Azure AI Foundry, signature électronique intégrée aux workflows MES. Mentor à la Lap Nomba Foundation, il accompagne les jeunes formés vers les standards de l'industrie internationale. Il parle français, anglais, turc et allemand.",
+      en: "Full-stack and AI engineer based in Mannheim, Germany, with more than 4 years of industry experience. He builds scalable web applications (React, Next.js, TypeScript, Node.js, GraphQL, Docker, Kubernetes) and intelligent systems: a multi-agent chatbot orchestrator for production defect analysis, automated invoice reading with Azure AI Document Intelligence, AI agents that optimise work-order scheduling with Azure AI Foundry, and digital signatures integrated into MES workflows. As a mentor at the Lap Nomba Foundation, he helps trainees reach international industry standards. He speaks French, English, Turkish and German.",
+      tr: "Almanya'nın Mannheim kentinde yaşayan, sektörde 4 yılı aşkın deneyime sahip full-stack ve yapay zekâ mühendisi. Ölçeklenebilir web uygulamaları (React, Next.js, TypeScript, Node.js, GraphQL, Docker, Kubernetes) ve akıllı sistemler geliştiriyor: üretim hatalarının analizi için çok ajanlı sohbet robotu orkestratörü, Azure AI Document Intelligence ile otomatik fatura okuma, Azure AI Foundry ile iş emri planlamasını optimize eden yapay zekâ ajanları ve MES süreçlerine entegre elektronik imza. Lap Nomba Foundation'da mentor olarak eğitim alan gençlerin uluslararası sektör standartlarına ulaşmasına yardım ediyor. Fransızca, İngilizce, Türkçe ve Almanca konuşuyor.",
+      ar: "مهندس برمجيات متكامل وذكاء اصطناعي مقيم في مانهايم بألمانيا، يتمتع بخبرة تزيد على 4 سنوات في القطاع الصناعي. يبني تطبيقات ويب قابلة للتوسع (React وNext.js وTypeScript وNode.js وGraphQL وDocker وKubernetes) وأنظمة ذكية: منسّق روبوتات محادثة متعددة الوكلاء لتحليل عيوب الإنتاج، وقراءة آلية للفواتير عبر Azure AI Document Intelligence، ووكلاء ذكاء اصطناعي لتحسين جدولة أوامر العمل عبر Azure AI Foundry، وتوقيع إلكتروني مدمج في سير عمل MES. بصفته موجّهًا في مؤسسة لاب نومبا، يرافق الشباب المتدرّبين نحو معايير الصناعة الدولية. يتحدث الفرنسية والإنجليزية والتركية والألمانية.",
+    },
+    expertise: "web_mobile",
+    skills: ["React", "Next.js", "TypeScript", "Node.js", "GraphQL", "Python", "C#", "MongoDB", "MySQL", "Docker", "Kubernetes", "Azure", "Azure AI Foundry", "LLMs & agents IA", "PyTorch", "TensorFlow"],
+    seniority: "senior",
+    yearsExperience: 4,
+    city: "Mannheim",
+    country: "Allemagne",
+    spokenLanguages: ["Français", "Anglais", "Turc", "Allemand"],
+    vetting: { training: false, projects: true, technicalAssessment: false, softSkills: false },
+    availability: "unavailable",
+    engagements: [],
+    order: 5,
+  },
 ];
 
 /** Document Mongo prêt à écrire (publié, consenti, mis en avant). */
@@ -180,8 +215,8 @@ export const toDocument = (s: Seed) => ({
   yearsExperience: s.yearsExperience,
   city: s.city,
   country: s.country,
-  availability: "available",
-  engagements: ["full_time", "part_time", "project"],
+  availability: s.availability ?? "available",
+  engagements: s.engagements ?? ["full_time", "part_time", "project"],
   spokenLanguages: s.spokenLanguages,
   trainingProgram: s.trainingProgram,
   vetting: s.vetting,
@@ -208,12 +243,15 @@ export const checkSeed = (s: Seed): string[] => {
 
 if (require.main === module) {
   (async () => {
-    const problems = TALENT_SEEDS.flatMap((s) => checkSeed(s).map((e) => `${s.slug} : ${e}`));
+    const only = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
+    const seeds = only ? TALENT_SEEDS.filter((s) => s.slug === only) : TALENT_SEEDS;
+    if (only && !seeds.length) throw new Error(`Profil inconnu : ${only}`);
+    const problems = seeds.flatMap((s) => checkSeed(s).map((e) => `${s.slug} : ${e}`));
     if (problems.length) throw new Error(`Données invalides :\n${problems.join("\n")}`);
 
     if (process.argv.includes("--dry-run")) {
-      for (const s of TALENT_SEEDS) console.log(`• ${s.order} ${s.slug} — ${s.headline.fr} (${s.skills.length} compétences)`);
-      console.log(`Vérification OK : ${TALENT_SEEDS.length} profils prêts (aucune écriture).`);
+      for (const s of seeds) console.log(`• ${s.order} ${s.slug} — ${s.headline.fr} (${s.skills.length} compétences)`);
+      console.log(`Vérification OK : ${seeds.length} profils prêts (aucune écriture).`);
       return;
     }
 
@@ -224,7 +262,7 @@ if (require.main === module) {
     await connectMongo();
     let created = 0;
     let updated = 0;
-    for (const s of TALENT_SEEDS) {
+    for (const s of seeds) {
       const res = await TalentProfileModel.updateOne({ slug: s.slug }, { $set: toDocument(s) }, { upsert: true, runValidators: true });
       if (res.upsertedCount) created++;
       else updated++;
